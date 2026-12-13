@@ -120,7 +120,7 @@ The pages were designed with the [Hallmark](https://github.com/Nutlope/hallmark)
 | `python scripts/eval_search.py` | Hit rate @3 (and @1) for keyword, TF-IDF and embedding search on `data/search_queries.json` |
 | `python scripts/uncertainty_experiments.py` | Experiments behind the uncertainty design (C values, nearest-neighbour signal, "Other" class) |
 | `python examples/test_api.py --url http://localhost:8000/classify` | The provided API format smoke test |
-| `pytest` | 21 automated tests (below) |
+| `pytest` | 31 automated tests (below) |
 
 Headline numbers (details in RESULTS.md):
 
@@ -204,7 +204,7 @@ note text ──► app/text.py normalize (lowercase, ₹→"rupees", numbers→
 - Search can return a loosely related note for an unrelated query ("dentist appointment" → "Call grandma this
   weekend", score 0.275), and can miss a literal keyword match ("what do I need to buy?" hides "Buy a new laptop
   stand").
-- English only. Single user, no authentication. Meant to run locally.
+- English only. Logins are optional (Supabase) and identify users only; notes stay in a single local SQLite file.
 - Dependencies are pinned to the versions tested on Python 3.15 (scikit-learn 1.10 needs Python ≥ 3.12).
   `torch` makes the install a few hundred MB.
 
