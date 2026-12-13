@@ -12,6 +12,8 @@ and search them by keyword or meaning.
 
 Everything runs locally: no API keys, no paid services, no GPU.
 
+**Live demo:** https://smart-notes-5sk7.onrender.com (free Render instance: the first request after 15 idle minutes takes about a minute; see [Deployed version](#deployed-version-render)).
+
 ## Setup (Python 3.12 or newer; developed and tested on 3.15)
 
 ```bash
@@ -86,7 +88,7 @@ Supabase, so `pytest` needs no account.
 
 ## Deployed version (Render)
 
-`render.yaml` deploys the app as one free Render web service (Blueprint: *New → Blueprint* on this repo). Differences
+Live at **https://smart-notes-5sk7.onrender.com**. `render.yaml` deploys the app as one free Render web service (Blueprint: *New → Blueprint* on this repo). Differences
 from a local run, on purpose:
 
 - **Search uses TF-IDF, not MiniLM** (`SEARCH_EMBEDDINGS=0`, `requirements-deploy.txt` has no PyTorch): the free plan has
