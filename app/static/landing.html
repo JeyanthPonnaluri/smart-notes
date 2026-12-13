@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Notes: notes that file themselves</title>
+<meta name="description" content="A small notes app whose trained model files each note under Study, Money, Travel or Shopping, and flags the ones it cannot place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <div class="container mast__inner">
+    <a class="mast__link" href="#needs">What it needs</a>
+    <a class="mast__word" href="/" aria-label="Smart Notes, home">Smart Notes</a>
+    <div class="mast__actions">
+      <a class="mast__link" href="/login" id="nav-login" hidden>Log in</a>
+      <a class="btn btn--small" href="/app" id="nav-open">Open the app</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <h1 id="hero-title">Notes that file themselves.</h1>
+      <div class="hero__foot">
+        <p class="lead">Each note lands in Study, Money, Travel or Shopping, or gets flagged.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/app" id="hero-open">Open the app</a>
+          <a class="btn" href="/login" id="hero-login" hidden>Log in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" aria-labelledby="showcase-title">
+    <div class="container">
+      <div class="head head--split">
+        <h2 id="showcase-title">Filed, with how sure it is</h2>
+        <p class="lead">The model’s confidence sits beside every note. Under 0.40, the note is flagged instead of forced.</p>
+      </div>
+      <figure class="shot shot--wide" data-slot="app" data-kind="product" data-alt="The notes table: fifteen notes, each with its category and confidence">
+        <picture><source media="(max-width: 40rem)" srcset="img/screen-app-phone.png" width="780" height="1688"><img src="img/screen-app-desktop.png" width="2880" height="1800" alt="The Smart Notes table: fifteen notes, each with an ID, its category and the model’s confidence; one is flagged uncertain." fetchpriority="high"></picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="diff" aria-labelledby="diff-title">
+    <div class="container diff__grid">
+      <div class="head">
+        <h2 id="diff-title">What you type, what it files</h2>
+        <p class="lead">Real answers from the trained model, unedited.</p>
+      </div>
+      <table class="panel-table">
+        <thead><tr><th scope="col">You type</th><th scope="col">Filed under</th><th scope="col" class="num">Confidence</th></tr></thead>
+        <tbody>
+          <tr><td>Pay the electricity bill by the 28th.</td><td><span class="chip">Money</span></td><td class="num measured">0.96</td></tr>
+          <tr><td>Book a sleeper train to Pune for Friday night</td><td><span class="chip">Travel</span></td><td class="num measured">0.88</td></tr>
+          <tr><td>Buy rice, eggs, and vegetables from the supermarket.</td><td><span class="chip">Shopping</span></td><td class="num measured">0.90</td></tr>
+          <tr class="is-doubt"><td>Call grandma this weekend</td><td><span class="chip">Money</span> <span class="chip chip--doubt">Uncertain</span></td><td class="num measured">0.35</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band readings" aria-labelledby="readings-title">
+    <div class="container readings__grid">
+      <div class="reading">
+        <h2 id="readings-title" class="visually-hidden">How well it files</h2>
+        <p class="reading__was"><s class="measured">0.654</s> with keyword rules</p>
+        <p class="reading__value">0.883</p>
+        <p class="reading__what">macro-F1 on 50 notes the model never saw in training</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Accuracy on the same 50</dt><dd class="measured">0.88</dd></div>
+        <div><dt>Searches with the right note in the top 3</dt><dd class="measured">18 of 18</dd></div>
+        <div><dt>Notes that fit no category, flagged</dt><dd class="measured">5 of 12</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="screens" aria-labelledby="screens-title">
+    <div class="container">
+      <div class="head head--split">
+        <h2 id="screens-title">One table, three ways in</h2>
+        <div class="seg" role="tablist" aria-label="Screens from the app" id="screen-tabs">
+          <button type="button" role="tab" id="tab-doubt" aria-controls="panel-doubt" aria-selected="true">Uncertain only</button>
+          <button type="button" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" tabindex="-1">Search by meaning</button>
+          <button type="button" role="tab" id="tab-phone" aria-controls="panel-phone" aria-selected="false" tabindex="-1">On a phone</button>
+        </div>
+      </div>
+      <div class="screens__panel" role="tabpanel" id="panel-doubt" aria-labelledby="tab-doubt">
+        <figure class="shot shot--wide shot--crop" data-slot="doubt" data-kind="product" data-alt="The Uncertain filter showing one flagged note">
+          <picture><source media="(max-width: 40rem)" srcset="img/screen-app-category-Uncertain-phone.png" width="780" height="1688"><img src="img/screen-app-category-Uncertain-desktop.png" width="2880" height="1800" alt="The Uncertain filter: “Call grandma this weekend”, best guess Money at 0.35, flagged." loading="lazy"></picture>
+        </figure>
+        <p class="caption">The notes it could not place, in one list. The best guess stays visible.</p>
+      </div>
+      <div class="screens__panel" role="tabpanel" id="panel-search" aria-labelledby="tab-search">
+        <figure class="shot shot--wide shot--crop" data-slot="search" data-kind="product" data-alt="A search for money transfer finding N006">
+          <picture><source media="(max-width: 40rem)" srcset="img/screen-app-q-money-20transfer-phone.png" width="780" height="1688"><img src="img/screen-app-q-money-20transfer-desktop.png" width="2880" height="1800" alt="A search for “money transfer” returning N006, “Move ₹2,000 into the savings account this month.”" loading="lazy"></picture>
+        </figure>
+        <p class="caption">“money transfer” finds N006, which uses neither word.</p>
+      </div>
+      <div class="screens__panel" role="tabpanel" id="panel-phone" aria-labelledby="tab-phone">
+        <figure class="shot shot--phone" data-slot="phone" data-kind="product" data-alt="The notes table on a phone">
+          <img src="img/screen-app-phone.png" width="780" height="1688" alt="The notes table on a phone: each row stacks its ID, category, confidence and text." loading="lazy">
+        </figure>
+        <p class="caption">Rows restack on a narrow screen; nothing scrolls sideways.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="needs" id="needs" aria-labelledby="needs-title">
+    <div class="container needs__grid">
+      <h2 id="needs-title">Runs on your laptop</h2>
+      <dl class="rows">
+        <div><dt>Python 3.12 or newer</dt><dd>Tested on 3.15, with every library pinned in requirements.txt.</dd></div>
+        <div><dt>One command</dt><dd><code>uvicorn app.main:app --port 8000</code></dd></div>
+        <div><dt>No keys, no cloud</dt><dd>Logins through Supabase switch on only when you add a .env file.</dd></div>
+        <div><dt>An API to test against</dt><dd><code>POST /classify</code> answers with a category and an uncertain flag.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band close" aria-labelledby="close-title">
+    <div class="container close__grid">
+      <div class="close__text">
+        <h2 id="close-title">Write the first note</h2>
+        <p class="lead">Or load the 12 sample notes and try a search.</p>
+        <a class="btn btn--primary" href="/app" id="close-open">Open the app</a>
+      </div>
+      <figure class="shot shot--phone" data-slot="close" data-kind="product" data-alt="The Uncertain filter on a phone">
+        <img src="img/screen-app-category-Uncertain-phone.png" width="780" height="1688" alt="The Uncertain filter on a phone, showing the flagged note." loading="lazy">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="container colophon__inner">
+    <p class="colophon__word">Smart Notes</p>
+    <nav aria-label="Footer">
+      <ul class="colophon__links">
+        <li><a href="/app">Open the app</a></li>
+        <li><a href="/login">Log in</a></li>
+        <li><a href="/docs">API reference</a></li>
+        <li><a href="#needs">What it needs</a></li>
+      </ul>
+    </nav>
+    <p class="colophon__line">Built for an AI engineering take-home, December 2026. Every number on this page is printed by train.py and scripts/eval_search.py.</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script type="module" src="js/landing.js"></script>
+</body>
+</html>

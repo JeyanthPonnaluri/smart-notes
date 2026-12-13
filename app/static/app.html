@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your notes · Smart Notes</title>
+<meta name="description" content="Write a note; a trained model files it under Study, Money, Travel or Shopping and flags the ones it cannot place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to your notes</a>
+
+<header class="bar">
+  <div class="container bar__inner">
+    <a class="wordmark" href="/" aria-label="Smart Notes, about this app">Smart Notes</a>
+    <div class="bar__user" id="user" hidden>
+      <span class="bar__email" id="user-email"></span>
+      <button class="btn btn--quiet" type="button" id="sign-out">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container workspace">
+  <form class="compose" id="compose" novalidate>
+    <label class="compose__label" for="note-text">New note</label>
+    <div class="compose__row">
+      <input class="field" id="note-text" name="note" type="text" maxlength="5000" autocomplete="off"
+             placeholder="Pay the electricity bill by the 28th" aria-describedby="compose-status">
+      <button class="btn btn--primary" type="submit" id="save">Save note</button>
+    </div>
+    <p class="compose__status" id="compose-status" role="status"></p>
+  </form>
+
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="Show notes by category" id="tabs">
+      <button type="button" role="tab" data-cat="" aria-selected="true">All <span class="tabs__n" data-count=""></span></button>
+      <button type="button" role="tab" data-cat="Study" aria-selected="false" tabindex="-1">Study <span class="tabs__n" data-count="Study"></span></button>
+      <button type="button" role="tab" data-cat="Money" aria-selected="false" tabindex="-1">Money <span class="tabs__n" data-count="Money"></span></button>
+      <button type="button" role="tab" data-cat="Travel" aria-selected="false" tabindex="-1">Travel <span class="tabs__n" data-count="Travel"></span></button>
+      <button type="button" role="tab" data-cat="Shopping" aria-selected="false" tabindex="-1">Shopping <span class="tabs__n" data-count="Shopping"></span></button>
+      <button type="button" role="tab" data-cat="Uncertain" aria-selected="false" tabindex="-1">Uncertain <span class="tabs__n" data-count="Uncertain"></span></button>
+    </div>
+    <form class="search" id="search" role="search">
+      <label class="visually-hidden" for="q">Search your notes</label>
+      <input class="field" id="q" name="q" type="search" autocomplete="off" placeholder="Search: hotel, what do I need to buy?">
+      <button class="btn btn--quiet" type="submit">Search</button>
+    </form>
+  </div>
+
+  <section class="ledger" aria-labelledby="ledger-title">
+    <div class="ledger__head">
+      <h1 id="ledger-title">All notes</h1>
+      <p class="ledger__meta" id="ledger-meta"></p>
+      <button class="btn btn--quiet" type="button" id="clear-search" hidden>Clear search</button>
+      <button class="btn btn--quiet" type="button" id="load-starter">Load the 12 sample notes</button>
+    </div>
+
+    <table class="notes" id="notes" aria-describedby="ledger-meta">
+      <thead>
+        <tr><th scope="col">ID</th><th scope="col">Note</th><th scope="col">Category</th><th scope="col" class="num-col" id="score-head">Confidence</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+      </thead>
+      <tbody id="rows">
+        <tr class="skeleton" aria-hidden="true"><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td></td></tr>
+        <tr class="skeleton" aria-hidden="true"><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td></td></tr>
+        <tr class="skeleton" aria-hidden="true"><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="state" id="state-empty" hidden>
+      <h2 id="empty-title">No notes yet</h2>
+      <p id="empty-line">Write one above, or load the 12 sample notes the assessment ships with.</p>
+      <button class="btn btn--quiet" type="button" id="empty-action">Load the 12 sample notes</button>
+    </div>
+    <div class="state state--error" id="state-error" role="alert" hidden>
+      <h2>Your notes did not load</h2>
+      <p id="error-line"></p>
+      <button class="btn btn--quiet" type="button" id="retry">Try again</button>
+    </div>
+  </section>
+</main>
+
+<noscript><p class="container noscript">This screen needs JavaScript to load your notes. The API still answers at /notes and /classify.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

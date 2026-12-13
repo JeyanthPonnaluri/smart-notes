@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+notes.db
+.env
+.hallmark/shots/
+.playwright-mcp/

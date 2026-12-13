@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in · Smart Notes</title>
+<meta name="description" content="Log in or create an account to keep your own notes in Smart Notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app/login.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+
+<header class="bar">
+  <div class="container bar__inner">
+    <a class="wordmark" href="/" aria-label="Smart Notes, about this app">Smart Notes</a>
+  </div>
+</header>
+
+<main id="main" class="container door">
+  <div class="door__intro">
+    <h1 id="door-title">Your notes, filed and kept to you</h1>
+    <p class="door__line">Each account sees its own notes plus the 12 shared samples. Nobody else can read or delete yours.</p>
+  </div>
+
+  <section class="panel" aria-labelledby="door-title">
+    <!-- Shown when the server has no Supabase project configured -->
+    <div class="off" id="off" hidden>
+      <h2>Logins are off on this server</h2>
+      <p>It runs without accounts, so every note is shared. Add SUPABASE_URL and SUPABASE_ANON_KEY to .env to turn logins on.</p>
+      <a class="btn btn--primary" href="/app">Open the app</a>
+    </div>
+
+    <div id="door">
+      <div class="tabs" role="tablist" aria-label="Log in or create an account">
+        <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="auth-form">Log in</button>
+        <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="auth-form" tabindex="-1">Create account</button>
+      </div>
+
+      <form class="auth" id="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <div class="auth__field">
+          <label for="email">Email</label>
+          <input class="field" id="email" name="email" type="email" autocomplete="username" inputmode="email" required aria-describedby="email-help">
+          <p class="auth__help" id="email-help"></p>
+        </div>
+        <div class="auth__field">
+          <div class="auth__label-row">
+            <label for="password">Password</label>
+            <button class="linkish" type="button" id="reveal" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+          <input class="field" id="password" name="password" type="password" autocomplete="current-password" required minlength="6" aria-describedby="password-help">
+          <p class="auth__help" id="password-help">At least 6 characters.</p>
+        </div>
+        <button class="btn btn--primary auth__submit" type="submit" id="submit">Log in</button>
+        <p class="auth__status" id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<noscript><p class="container noscript">Logging in needs JavaScript. Without logins configured, the app is at /app.</p></noscript>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

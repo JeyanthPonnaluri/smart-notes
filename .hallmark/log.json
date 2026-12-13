@@ -1,0 +1,30 @@
+[
+ {
+  "shape": "Marquee Hero",
+  "theme": "console",
+  "axes": "dark/grotesk-sans/chromatic-amber",
+  "hero": "Banner",
+  "nav": "masthead",
+  "footer": "colophon",
+  "imagery": "screenshots 5 (capture.mjs)",
+  "photos": [],
+  "entry": "landing",
+  "fingerprint": "marquee/banner/masthead/colophon/showcase-table-reading-switcher-rows-band",
+  "sections": [
+   "hero",
+   "showcase",
+   "table (diff)",
+   "band (reading)",
+   "switcher",
+   "rows",
+   "band (close)",
+   "footer"
+  ],
+  "signature": "before and after, Call grandma this weekend flagged in amber",
+  "waived": [],
+  "prompt": "Smart Notes Assistant landing, login and app screen; utilitarian; a quiet notebook that files itself",
+  "scope": "page + app screens (app, login)",
+  "date": "2026-12-13",
+  "mode": "build"
+ }
+]

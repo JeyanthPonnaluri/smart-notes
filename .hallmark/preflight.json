@@ -1,0 +1,8 @@
+{ "scanned": "2026-12-13",
+  "findings": { "fonts": "none: system-ui only (app/static/index.html <style>)",
+                "palette": "hex literals inline, category badge tints (app/static/index.html L27-L33)",
+                "motion": "none", "spacing": "rem ad hoc, no scale",
+                "framework": "FastAPI serving static HTML, vanilla JS, no build step",
+                "product": "runs locally: uvicorn app.main:app --port 8000; capturable" },
+  "preserve": ["every route and API contract", "UI behaviour: add, uncertain badge, filter, search, sample notes, delete, optional Supabase login"],
+  "introduce": ["theme, tokens.css/base.css", "landing page at /", "login at /login", "app screen at /app", "gates, stamp, log"] }

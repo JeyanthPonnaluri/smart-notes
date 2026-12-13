@@ -1,0 +1,23 @@
+[
+  {"query": "when is my flight?", "expected": ["N003"]},
+  {"query": "hotel", "expected": ["N007"]},
+  {"query": "what do I need to buy?", "expected": ["N004", "N012"]},
+  {"query": "electricity", "expected": ["N002"]},
+  {"query": "rent", "expected": ["N010"]},
+  {"query": "headphones return", "expected": ["N008"]},
+  {"query": "Python exam", "expected": ["N001"]},
+  {"query": "assignment deadline", "expected": ["N005"]},
+  {"query": "where am I staying in Jaipur?", "expected": ["N007"]},
+  {"query": "upcoming tests and homework", "expected": ["N001", "N005", "N009"]},
+  {"query": "train journey", "expected": ["N011"]},
+  {"query": "money transfer", "expected": ["N006"]},
+  {"query": "groceries", "expected": ["N012"]},
+  {"query": "accommodation reservation", "expected": ["N007"]},
+  {"query": "utility payment", "expected": ["N002"]},
+  {"query": "airport", "expected": ["N003"]},
+  {"query": "broken earphones", "expected": ["N008"]},
+  {"query": "monthly housing payment", "expected": ["N010"]},
+  {"query": "dentist appointment", "expected": []},
+  {"query": "call grandma", "expected": []},
+  {"query": "gym workout plan", "expected": []}
+]

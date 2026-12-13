@@ -1,0 +1,51 @@
+text,category,predicted,max_prob,uncertain
+The hotel reservation in Mumbai needs confirmation.,Travel,Travel,0.8824,False
+"Deposit ₹7,500 in the savings account.",Money,Money,0.9042,False
+"Deposit ₹1,200 in the savings account.",Money,Money,0.9042,False
+I must reach the railway station by 10 AM.,Travel,Study,0.6482,False
+The hotel reservation in Kochi needs confirmation.,Travel,Travel,0.8684,False
+Our return journey from Jaipur is on Wednesday.,Travel,Travel,0.3486,True
+Remember to renew the insurance policy payment.,Money,Money,0.6514,False
+Find out the return window for the water bottle.,Shopping,Shopping,0.5245,False
+My internet bill needs to be settled before tomorrow.,Money,Money,0.3663,True
+Plan sightseeing stops in Bengaluru.,Travel,Travel,0.811,False
+Look for a sale on headphones this Sunday.,Shopping,Shopping,0.4432,False
+The store has my water bottle ready for pickup.,Shopping,Shopping,0.7335,False
+I must reach the railway station by 2 PM.,Travel,Study,0.6332,False
+The teacher moved our biology quiz to Tuesday.,Study,Study,0.5563,False
+Reconcile the expenses for this month.,Money,Money,0.7201,False
+Collect the boarding pass before departure.,Travel,Travel,0.7072,False
+The store has my headphones ready for pickup.,Shopping,Shopping,0.7942,False
+Put snacks and cleaning items in the cart.,Shopping,Travel,0.3783,True
+Find out the return window for the desk lamp.,Shopping,Shopping,0.611,False
+I must reach the railway station by 8 AM.,Travel,Study,0.6482,False
+Make flashcards for difficult statistics topics.,Study,Study,0.7783,False
+My coursework for biology is still pending.,Study,Study,0.5527,False
+Make flashcards for difficult biology topics.,Study,Study,0.7706,False
+Look for a sale on a laptop stand this Sunday.,Shopping,Shopping,0.4718,False
+Our return journey from Kochi is on Sunday.,Travel,Travel,0.5282,False
+The store has my notebook ready for pickup.,Shopping,Shopping,0.6529,False
+Review lecture notes from economics class.,Study,Study,0.8055,False
+Find out the return window for the laptop stand.,Shopping,Shopping,0.6151,False
+"Deposit ₹3,000 in the savings account.",Money,Money,0.9042,False
+Our return journey from Jaipur is on Friday.,Travel,Travel,0.4135,False
+Plan sightseeing stops in Pune.,Travel,Travel,0.783,False
+Check the credit card balance on Sunday.,Money,Travel,0.4141,False
+Review lecture notes from biology class.,Study,Study,0.8553,False
+The hotel reservation in Jaipur needs confirmation.,Travel,Travel,0.7805,False
+My coursework for economics is still pending.,Study,Study,0.4154,False
+The teacher moved our biology quiz to Monday.,Study,Study,0.4728,False
+Make flashcards for difficult Python topics.,Study,Study,0.6826,False
+I need to study mathematics for next week.,Study,Study,0.5694,False
+Review lecture notes from statistics class.,Study,Study,0.8744,False
+Need to exchange the size of a purchased item.,Shopping,Shopping,0.7058,False
+I need to study economics for next week.,Study,Study,0.4078,False
+My internet bill needs to be settled before Saturday.,Money,Money,0.4232,False
+My coursework for history is still pending.,Study,Study,0.4127,False
+Check the credit card balance on the 25th.,Money,Travel,0.3922,True
+My internet bill needs to be settled before Wednesday.,Money,Money,0.4108,False
+I need to study chemistry for next week.,Study,Study,0.4501,False
+Check the credit card balance on Wednesday.,Money,Money,0.3556,True
+Look for a sale on a water bottle this Sunday.,Shopping,Shopping,0.3882,True
+The teacher moved our history quiz to Monday.,Study,Study,0.3922,True
+Plan sightseeing stops in Jaipur.,Travel,Travel,0.6711,False
